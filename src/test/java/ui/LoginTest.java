@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
-    @Test
+    @Test(groups = {"ui", "smoke"})
     public void verifyLoginWithInvalidCredentials(){
         WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
         signUpLink.click();
