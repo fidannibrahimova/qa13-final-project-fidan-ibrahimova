@@ -1,6 +1,8 @@
 package base;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
@@ -26,6 +28,17 @@ public class BaseTest {
         if(driver!=null){
             driver.quit();
         }
+    }
+
+    protected void login(String email, String password){
+        WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
+        signUpLink.click();
+        WebElement emailInput = driver.findElement(By.cssSelector("input[data-qa='login-email']"));
+        emailInput.sendKeys(email);
+        WebElement passwordInput = driver.findElement(By.cssSelector("input[data-qa='login-password']"));
+        passwordInput.sendKeys(password);
+        WebElement loginBtn = driver.findElement(By.cssSelector("button[data-qa='login-button']"));
+        loginBtn.click();
     }
 
 }
