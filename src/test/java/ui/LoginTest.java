@@ -26,4 +26,14 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(loggedInMessage.getText(),"Logged in as " + TestDataUtil.VALID_NAME, "Logged in message is not as expected");
     }
 
+    @Test(groups = {"ui", "smoke"})
+    public void verifyLogoutRedirectsToLoginPage(){
+        login(TestDataUtil.VALID_EMAIL, TestDataUtil.VALID_PASSWORD);
+        WebElement logoutLink = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='/logout']")));
+        logoutLink.click();
+        String expectedUrl = BASE_URL + "/login";
+        wait.until(ExpectedConditions.urlToBe(expectedUrl));
+        Assert.assertEquals(driver.getCurrentUrl(), expectedUrl, "User was not redirected to login page after logout");
+    }
+
 }
