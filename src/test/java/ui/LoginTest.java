@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import utils.TestDataUtil;
+
 
 public class LoginTest extends BaseTest {
 
@@ -15,6 +17,13 @@ public class LoginTest extends BaseTest {
         WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[contains(text(), 'incorrect')]")));
         Assert.assertEquals(errorMessage.getText(),"Your email or password is incorrect!", "Error message is not as expected");
 
+    }
+
+    @Test(groups = {"ui", "smoke"})
+    public void verifyLoginWithValidCredentials(){
+        login(TestDataUtil.VALID_EMAIL, TestDataUtil.VALID_PASSWORD);
+        WebElement loggedInMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(text(), 'Logged')]")));
+        Assert.assertEquals(loggedInMessage.getText(),"Logged in as " + TestDataUtil.VALID_NAME, "Logged in message is not as expected");
     }
 
 }
