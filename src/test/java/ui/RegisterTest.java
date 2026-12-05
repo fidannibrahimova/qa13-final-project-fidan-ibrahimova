@@ -14,6 +14,13 @@ public class RegisterTest extends BaseTest {
     public void verifyUserRegistration(){
         String name = "Fidan";
         String password = "password321";
+        String lastName = "Ibrahimova";
+        String address = "123 Main Street";
+        String country = "United States";
+        String state = "California";
+        String city = "Los Angeles";
+        String zipcode = "90001";
+        String mobileNumber = "5551234567";
         WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
         signUpLink.click();
         WebElement nameInput = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
@@ -36,6 +43,23 @@ public class RegisterTest extends BaseTest {
         WebElement yearsDropdown = driver.findElement(By.cssSelector("select[data-qa='years']"));
         Select yearsSelect = new Select(yearsDropdown);
         yearsSelect.selectByValue("2004");
+        WebElement firstNameInput = driver.findElement(By.cssSelector("input[data-qa='first_name']"));
+        firstNameInput.sendKeys(name);
+        WebElement lastNameInput = driver.findElement(By.cssSelector("input[data-qa='last_name']"));
+        lastNameInput.sendKeys(lastName);
+        WebElement addressInput = driver.findElement(By.cssSelector("input[data-qa='address']"));
+        addressInput.sendKeys(address);
+        WebElement countryDropdown = driver.findElement(By.cssSelector("select[data-qa='country']"));
+        Select countrySelect = new Select(countryDropdown);
+        countrySelect.selectByValue(country);
+        WebElement stateInput = driver.findElement(By.cssSelector("input[data-qa='state']"));
+        stateInput.sendKeys(state);
+        WebElement cityInput = driver.findElement(By.cssSelector("input[data-qa='city']"));
+        cityInput.sendKeys(city);
+        WebElement zipcodeInput = driver.findElement(By.cssSelector("input[data-qa='zipcode']"));
+        zipcodeInput.sendKeys(zipcode);
+        WebElement mobileNumberInput = driver.findElement(By.cssSelector("input[data-qa='mobile_number']"));
+        mobileNumberInput.sendKeys(mobileNumber);
 
     }
 }
