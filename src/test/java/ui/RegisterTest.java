@@ -60,6 +60,13 @@ public class RegisterTest extends BaseTest {
         zipcodeInput.sendKeys(zipcode);
         WebElement mobileNumberInput = driver.findElement(By.cssSelector("input[data-qa='mobile_number']"));
         mobileNumberInput.sendKeys(mobileNumber);
+        WebElement createAccountBtn = driver.findElement(By.cssSelector("button[data-qa='create-account']"));
+        createAccountBtn.click();
+        WebElement accountCreatedMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h2[data-qa='account-created']")));
+        Assert.assertEquals(accountCreatedMessage.getText(),"ACCOUNT CREATED!", "Account created message is not as expected");
+        driver.get(BASE_URL);
+        WebElement loggedInMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(text(), 'Logged')]")));
+        Assert.assertEquals(loggedInMessage.getText(),"Logged in as " + name, "Logged in message is not as expected");
 
     }
 }
