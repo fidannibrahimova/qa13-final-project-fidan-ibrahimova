@@ -5,8 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 public class CartTest extends BaseTest {
     @Test(groups = {"ui", "smoke"})
@@ -24,8 +24,10 @@ public class CartTest extends BaseTest {
         WebElement cartProductName = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_description a")));
         WebElement cartProductPrice = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_price p")));
         WebElement cartProductQuantity = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_quantity button")));
-        Assert.assertEquals(cartProductName.getText(), expectedName, "The product name is not as expected");
-        Assert.assertEquals(cartProductPrice.getText(), expectedPrice,"The product price is not as expected");
-        Assert.assertEquals(cartProductQuantity.getText(), "1", "The product quantity is not as expected");
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(cartProductName.getText(), expectedName, "The product name is not as expected");
+        softAssert.assertEquals(cartProductPrice.getText(), expectedPrice,"The product price is not as expected");
+        softAssert.assertEquals(cartProductQuantity.getText(), "1", "The product quantity is not as expected");
+        softAssert.assertAll();
     }
 }
