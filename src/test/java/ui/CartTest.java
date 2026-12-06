@@ -21,6 +21,11 @@ public class CartTest extends BaseTest {
         addToCartBtn.click();
         WebElement viewCartLink = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("#cartModal a[href='/view_cart']")));
         viewCartLink.click();
-
+        WebElement cartProductName = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_description a")));
+        WebElement cartProductPrice = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_price p")));
+        WebElement cartProductQuantity = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#product-1 .cart_quantity button")));
+        Assert.assertEquals(cartProductName.getText(), expectedName, "The product name is not as expected");
+        Assert.assertEquals(cartProductPrice.getText(), expectedPrice,"The product price is not as expected");
+        Assert.assertEquals(cartProductQuantity.getText(), "1", "The product quantity is not as expected");
     }
 }
