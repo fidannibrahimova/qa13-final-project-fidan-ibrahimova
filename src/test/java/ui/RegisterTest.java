@@ -61,7 +61,7 @@ public class RegisterTest extends BaseTest {
         WebElement mobileNumberInput = driver.findElement(By.cssSelector("input[data-qa='mobile_number']"));
         mobileNumberInput.sendKeys(mobileNumber);
         WebElement createAccountBtn = driver.findElement(By.cssSelector("button[data-qa='create-account']"));
-        createAccountBtn.click();
+        createAccountBtn.submit();
         WebElement accountCreatedMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h2[data-qa='account-created']")));
         Assert.assertEquals(accountCreatedMessage.getText(),"ACCOUNT CREATED!", "Account created message is not as expected");
         driver.get(BASE_URL);
@@ -69,4 +69,20 @@ public class RegisterTest extends BaseTest {
         Assert.assertEquals(loggedInMessage.getText(),"Logged in as " + name, "Logged in message is not as expected");
 
     }
+
+    @Test(groups = {"ui", "regression"})
+    public void verifyRegistrationWithExistingEmail(){
+        WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
+        signUpLink.click();
+        WebElement nameInput = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
+        nameInput.sendKeys(TestDataUtil.VALID_NAME);
+        WebElement emailInput = driver.findElement(By.cssSelector("input[data-qa='signup-email']"));
+        emailInput.sendKeys(TestDataUtil.VALID_EMAIL);
+        WebElement signupBtn = driver.findElement(By.cssSelector("button[data-qa='signup-button']"));
+        signupBtn.click();
+        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[contains(text(), 'exist')]")));
+        Assert.assertEquals(errorMessage.getText(), "Email Address already exist!", "The error message is not as expected");
+
+    }
+
 }
