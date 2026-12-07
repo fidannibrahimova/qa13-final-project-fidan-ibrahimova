@@ -21,14 +21,7 @@ public class RegisterTest extends BaseTest {
         String city = "Los Angeles";
         String zipcode = "90001";
         String mobileNumber = "5551234567";
-        WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
-        signUpLink.click();
-        WebElement nameInput = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
-        nameInput.sendKeys(name);
-        WebElement emailInput = driver.findElement(By.cssSelector("input[data-qa='signup-email']"));
-        emailInput.sendKeys(TestDataUtil.generateUniqueEmail());
-        WebElement signupBtn = driver.findElement(By.cssSelector("button[data-qa='signup-button']"));
-        signupBtn.click();
+        signUp(name, TestDataUtil.generateUniqueEmail());
         WebElement titleMrsRadio = wait.until(ExpectedConditions.elementToBeClickable(By.id("id_gender2")));
         titleMrsRadio.click();
         Assert.assertTrue(titleMrsRadio.isSelected(), "Mrs title is not selected");
@@ -72,17 +65,21 @@ public class RegisterTest extends BaseTest {
 
     @Test(groups = {"ui", "regression"})
     public void verifyRegistrationWithExistingEmail(){
-        WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
-        signUpLink.click();
-        WebElement nameInput = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
-        nameInput.sendKeys(TestDataUtil.VALID_NAME);
-        WebElement emailInput = driver.findElement(By.cssSelector("input[data-qa='signup-email']"));
-        emailInput.sendKeys(TestDataUtil.VALID_EMAIL);
-        WebElement signupBtn = driver.findElement(By.cssSelector("button[data-qa='signup-button']"));
-        signupBtn.click();
+        signUp(TestDataUtil.VALID_NAME, TestDataUtil.VALID_EMAIL);
         WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[contains(text(), 'exist')]")));
         Assert.assertEquals(errorMessage.getText(), "Email Address already exist!", "The error message is not as expected");
 
+    }
+
+    private void signUp(String name, String email){
+        WebElement signUpLink = driver.findElement(By.cssSelector("a[href='/login']"));
+        signUpLink.click();
+        WebElement nameInput = driver.findElement(By.cssSelector("input[data-qa='signup-name']"));
+        nameInput.sendKeys(name);
+        WebElement emailInput = driver.findElement(By.cssSelector("input[data-qa='signup-email']"));
+        emailInput.sendKeys(email);
+        WebElement signupBtn = driver.findElement(By.cssSelector("button[data-qa='signup-button']"));
+        signupBtn.click();
     }
 
 }
