@@ -7,10 +7,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.List;
+
 public class ProductTest extends BaseTest {
     @Test(groups = {"ui", "regression"})
     public void verifySearchProduct(){
-        String searchTerm = "top";
+        String searchTerm = "jeans";
         driver.get(BASE_URL + "/products");
         WebElement searchBar = driver.findElement(By.id("search_product"));
         searchBar.sendKeys(searchTerm);
@@ -18,6 +20,11 @@ public class ProductTest extends BaseTest {
         searchBtn.click();
         WebElement searchedProductsText = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h2[contains(text(), 'Searched')]")));
         Assert.assertEquals(searchedProductsText.getText(), "SEARCHED PRODUCTS", "The searched products text is not as expected");
-
+        List<WebElement> productNames = driver.findElements(By.cssSelector(".productinfo p"));
+        Assert.assertFalse(productNames.isEmpty(), "No products found");
+        for(WebElement product: productNames){
+            String productName = product.getText().toLowerCase();
+            Assert.assertTrue(productName.contains(searchTerm), "Product name does not contain search term: " +productName );
+        }
     }
 }
