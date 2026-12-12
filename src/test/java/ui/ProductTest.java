@@ -5,14 +5,24 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
 public class ProductTest extends BaseTest {
-    @Test(groups = {"ui", "regression"})
-    public void verifySearchProduct(){
-        String searchTerm = "jeans";
+
+    @DataProvider(name = "searchTerms")
+    public Object[][] searchTerms() {
+        return new Object[][] {
+                {"jeans"},
+                {"polo"},
+                {"saree"}
+        };
+    }
+
+    @Test(dataProvider = "searchTerms", groups = {"ui", "regression"})
+    public void verifySearchProduct(String searchTerm){
         driver.get(BASE_URL + "/products");
         WebElement searchBar = driver.findElement(By.id("search_product"));
         searchBar.sendKeys(searchTerm);
