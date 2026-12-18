@@ -1,0 +1,55 @@
+package api;
+
+import io.restassured.RestAssured;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
+import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+import utils.TestDataUtil;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static io.restassured.RestAssured.given;
+
+public class AccountApiTest {
+    private String email;
+    private static final String PASSWORD = "test123";
+
+    @BeforeClass
+    public void setUp(){
+        RestAssured.baseURI = "https://automationexercise.com/api";
+        email = TestDataUtil.generateUniqueEmail();
+
+    }
+
+    @Test(priority = 1, groups = {"api", "smoke"})
+    public void verifyCreateAccount() {
+        Map<String, String> accountData = new HashMap<>();
+        accountData.put("name", "Fidan");
+        accountData.put("email", email);
+        accountData.put("password", PASSWORD);
+        accountData.put("title", "Mrs");
+        accountData.put("birth_date", "22");
+        accountData.put("birth_month", "June");
+        accountData.put("birth_year", "2004");
+        accountData.put("firstname", "Fidan");
+        accountData.put("lastname", "Ibrahimova");
+        accountData.put("company", "Test Company");
+        accountData.put("address1", "123 Main Street");
+        accountData.put("address2", "Apt 1");
+        accountData.put("country", "United States");
+        accountData.put("zipcode", "90001");
+        accountData.put("state", "California");
+        accountData.put("city", "Los Angeles");
+        accountData.put("mobile_number", "5551234567");
+
+        Response response = given().formParams(accountData).when().post("/createAccount");
+        Assert.assertEquals(response.getStatusCode(), 200, "HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 201, "Response code is not 201");
+        Assert.assertEquals(json.getString("message"), "User created!", "Message is not as expected");
+    }
+}
