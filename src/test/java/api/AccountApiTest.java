@@ -52,4 +52,19 @@ public class AccountApiTest {
         Assert.assertEquals(json.getInt("responseCode"), 201, "Response code is not 201");
         Assert.assertEquals(json.getString("message"), "User created!", "Message is not as expected");
     }
+
+    @Test(priority = 2, groups = {"api", "smoke"})
+    public void verifyLoginWithValidCredentials() {
+        Response response = given()
+                .formParam("email", email)
+                .formParam("password", PASSWORD)
+                .when().post("/verifyLogin");
+        Assert.assertEquals(response.getStatusCode(), 200, "HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 200, "Response code is not 200");
+        Assert.assertEquals(json.getString("message"), "User exists!", "Message is not as expected");
+    }
+
+
 }
