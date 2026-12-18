@@ -50,4 +50,16 @@ public class ProductApiTest {
         List<Object> brands = json.getList("brands");
         Assert.assertFalse(brands.isEmpty(), "Brands list is empty");
     }
+
+    @Test(groups = {"api", "smoke"})
+    public void verifySearchProduct(){
+        Response response = given().formParam("search_product", "jeans").when().post("/searchProduct");
+        Assert.assertEquals(response.getStatusCode(),200, "HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 200, "Response code is not 200");
+
+        List<Object> products = json.getList("products");
+        Assert.assertFalse(products.isEmpty(), "Searched products list is empty");
+    }
 }
