@@ -28,4 +28,14 @@ public class ProductApiTest {
         List<Object> products = json.getList("products");
         Assert.assertFalse(products.isEmpty(), "Products list is empty");
     }
+
+    @Test(groups = {"api", "regression"})
+    public void verifyPostToProductsListNotSupported(){
+        Response response = given().when().post("/productsList");
+        Assert.assertEquals(response.getStatusCode(), 200, "HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 405, "Response code is not 405");
+        Assert.assertEquals(json.getString("message"), "This request method is not supported.", "Message is not as expected");
+    }
 }
