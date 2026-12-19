@@ -26,24 +26,7 @@ public class AccountApiTest {
 
     @Test(priority = 1, groups = {"api", "smoke"})
     public void verifyCreateAccount() {
-        Map<String, String> accountData = new HashMap<>();
-        accountData.put("name", "Fidan");
-        accountData.put("email", email);
-        accountData.put("password", PASSWORD);
-        accountData.put("title", "Mrs");
-        accountData.put("birth_date", "22");
-        accountData.put("birth_month", "June");
-        accountData.put("birth_year", "2004");
-        accountData.put("firstname", "Fidan");
-        accountData.put("lastname", "Ibrahimova");
-        accountData.put("company", "Test Company");
-        accountData.put("address1", "123 Main Street");
-        accountData.put("address2", "Apt 1");
-        accountData.put("country", "United States");
-        accountData.put("zipcode", "90001");
-        accountData.put("state", "California");
-        accountData.put("city", "Los Angeles");
-        accountData.put("mobile_number", "5551234567");
+        Map<String, String> accountData = buildAccountData();
 
         Response response = given().formParams(accountData).when().post("/createAccount");
         Assert.assertEquals(response.getStatusCode(), 200, "HTTP status code is not 200");
@@ -123,5 +106,27 @@ public class AccountApiTest {
         JsonPath json = new JsonPath(response.asString());
         Assert.assertEquals(json.getInt("responseCode"), 200,"Response code is not 200");
         Assert.assertEquals(json.getString("user.email"),email,"User email is not as expected");
+    }
+
+    private Map<String, String> buildAccountData() {
+        Map<String, String> accountData = new HashMap<>();
+        accountData.put("name", "Fidan");
+        accountData.put("email", email);
+        accountData.put("password", PASSWORD);
+        accountData.put("title", "Mrs");
+        accountData.put("birth_date", "22");
+        accountData.put("birth_month", "June");
+        accountData.put("birth_year", "2004");
+        accountData.put("firstname", "Fidan");
+        accountData.put("lastname", "Ibrahimova");
+        accountData.put("company", "Test Company");
+        accountData.put("address1", "123 Main Street");
+        accountData.put("address2", "Apt 1");
+        accountData.put("country", "United States");
+        accountData.put("zipcode", "90001");
+        accountData.put("state", "California");
+        accountData.put("city", "Los Angeles");
+        accountData.put("mobile_number", "5551234567");
+        return accountData;
     }
 }
