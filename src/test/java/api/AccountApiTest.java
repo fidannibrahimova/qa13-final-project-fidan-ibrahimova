@@ -78,4 +78,14 @@ public class AccountApiTest {
         Assert.assertEquals(json.getInt("responseCode"), 200, "Response code is not 200");
         Assert.assertEquals(json.getString("message"), "Account deleted!", "Message is not as expected");
     }
+
+    @Test(groups = {"api", "regression"})
+    public void verifyDeleteToVerifyLoginNotSupported(){
+        Response response = given().when().delete("/verifyLogin");
+        Assert.assertEquals(response.getStatusCode(),200,"HTTP code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 405, "Response code is not 405");
+        Assert.assertEquals(json.getString("message"),"This request method is not supported.", "Message is not as expected");
+    }
 }
