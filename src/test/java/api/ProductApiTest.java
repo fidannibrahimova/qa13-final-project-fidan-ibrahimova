@@ -72,4 +72,14 @@ public class ProductApiTest {
         Assert.assertEquals(json.getInt("responseCode"), 400, "Response code is not 400");
         Assert.assertEquals(json.getString("message"),"Bad request, search_product parameter is missing in POST request.", "Message is not as expected");
     }
+
+    @Test(groups = {"api", "regression"})
+    public void verifyPutToBrandsListNotSupported(){
+        Response response = given().when().put("/brandsList");
+        Assert.assertEquals(response.getStatusCode(),200,"HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"),405, "Response code is not 405");
+        Assert.assertEquals(json.getString("message"),"This request method is not supported.", "Message is not as expected");
+    }
 }
