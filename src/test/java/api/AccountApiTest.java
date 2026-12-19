@@ -108,6 +108,19 @@ public class AccountApiTest {
         Assert.assertEquals(json.getString("user.email"),email,"User email is not as expected");
     }
 
+    @Test(priority = 4, groups = {"api", "regression"})
+    public void verifyUpdateAccount() {
+        Map<String, String> accountData = buildAccountData();
+        accountData.put("city", "San Francisco");
+
+        Response response = given().formParams(accountData).when().put("/updateAccount");
+        Assert.assertEquals(response.getStatusCode(), 200, "HTTP status code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 200, "Response code is not 200");
+        Assert.assertEquals(json.getString("message"), "User updated!", "Message is not as expected");
+    }
+
     private Map<String, String> buildAccountData() {
         Map<String, String> accountData = new HashMap<>();
         accountData.put("name", "Fidan");
