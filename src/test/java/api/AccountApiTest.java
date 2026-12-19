@@ -66,7 +66,7 @@ public class AccountApiTest {
         Assert.assertEquals(json.getString("message"), "User exists!", "Message is not as expected");
     }
 
-    @Test(priority = 3, groups = {"api", "smoke"})
+    @Test(priority = 5, groups = {"api", "smoke"})
     public void verifyDeleteAccount() {
         Response response = given()
                 .formParam("email", email)
@@ -112,5 +112,16 @@ public class AccountApiTest {
         JsonPath json = new JsonPath(response.asString());
         Assert.assertEquals(json.getInt("responseCode"),404,"Response code is not 404");
         Assert.assertEquals(json.getString("message"),"User not found!", "Message is not as expected");
+    }
+
+    @Test(priority = 3, groups = {"api", "regression"})
+    public void verifyGetUserDetailByEmail(){
+        Response response = given()
+                .queryParam("email",email).when().get("/getUserDetailByEmail");
+        Assert.assertEquals(response.getStatusCode(),200,"HTTP code is not 200");
+
+        JsonPath json = new JsonPath(response.asString());
+        Assert.assertEquals(json.getInt("responseCode"), 200,"Response code is not 200");
+        Assert.assertEquals(json.getString("user.email"),email,"User email is not as expected");
     }
 }
